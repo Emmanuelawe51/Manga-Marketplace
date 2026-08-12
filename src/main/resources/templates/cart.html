@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" th:href="@{/css/cart.css}">
+    <link rel="stylesheet" th:href="@{/css/nav.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <span class="favourites-label">Manga Favourites</span>
+            <div class="manga-links">
+                <a th:href="@{/products/One Piece}">One Piece</a>
+                <a th:href="@{/products/Naruto}">Naruto</a>
+                <a th:href="@{/products/Bleach}">Bleach</a>
+                <a th:href="@{/products/Dragon Ball Z}">Dragon Ball Z</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a th:href="@{/products}" class="navbar-item">Manga</a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search manga...">
+                <button>
+                    <i class="fas fa-search"></i>
+                    <span class="visually-hidden">Search</span>
+                </button>
+            </div>
+
+            <div class="navbar-icons">
+                <div th:if="${session.customer == null}">
+                    <a th:href="@{/login}" class="navbar-item"><i class="fas fa-user"></i> Log In</a>
+                    <a th:href="@{/signup}" class="navbar-item"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </div>
+                <div th:if="${session.customer != null}">
+                    <a th:href="@{/account}" class="navbar-item"><i class="fas fa-user"></i> Account</a>
+                    <a th:href="@{/logout}" class="navbar-item"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+                <a th:href="@{/cart}" class="navbar-item" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" th:text="${cart?.products?.size()} ?: 0"></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-content">
+        <h1>Your Shopping Cart</h1>
+        <p>Total Items: <span id="total-items" th:text="${totalQuantity}"></span></p>
+        <div th:if="${cart.products.empty}">
+            <p>Your cart is empty.</p>
+        </div>
+        <div th:each="product : ${cart.products}" class="cart-item" th:data-product-name="${product.name}">
+            <div class="cart-item">
+                <img th:src="@{/images/{image}(image=${product.image})}" alt="Manga Cover" class="cart-item-image">
+                <div class="cart-item-info">
+                    <h3 th:text="${product.name} + ' Vol. ' + ${product.volumeNumber}"></h3>
+                    <p class="price">Price: $<span th:text="${product.price}"></span></p>
+                    <div class="quantity-controls">
+                        <button class="decrease-btn" th:data-product-name="${product.name}">-</button>
+                        <span class="quantity" th:text="${product.quantity}"></span>
+                        <button class="increase-btn" th:data-product-name="${product.name}">+</button>
+                    </div>
+                    <button class="remove-btn" th:data-product-name="${product.name}">Remove</button>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${!cart.products.empty}">
+            <h3>Total Price: $<span id="total-price" th:text="${totalPrice}"></span></h3>
+            <button id="purchase-button">Purchase All</button>
+        </div>
+
+        <a href="/products">Continue Shopping</a>
+    </div>
+
+    <script th:src="@{/js/cart.js}"></script>
+</body>
+</html>

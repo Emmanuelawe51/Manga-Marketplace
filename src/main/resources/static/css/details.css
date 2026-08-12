@@ -1,0 +1,54 @@
+/* manga details page */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #ededed;
+}
+
+.manga-details {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.manga-details-cover {
+    width: 300px;
+    height: auto;
+    border-radius: 5px;
+}
+
+.manga-info {
+    max-width: 600px;
+}
+
+.manga-info h1 {
+    margin: 0 0 10px 0;
+    font-size: 2em;
+}
+
+.manga-info .price {
+    font-size: 1.5em;
+    color: #28a745;
+}
+
+.manga-info .description {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.manga-info p {
+    margin: 5px 0;
+}
+
+button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #218838;
+}

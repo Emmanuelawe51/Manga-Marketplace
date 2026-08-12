@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" th:href="@{/css/nav.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <span class="favourites-label">Manga Favourites</span>
+            <div class="manga-links">
+                <a th:href="@{/products/One Piece}">One Piece</a>
+                <a th:href="@{/products/Naruto}">Naruto</a>
+                <a th:href="@{/products/Bleach}">Bleach</a>
+                <a th:href="@{/products/Dragon Ball Z}">Dragon Ball Z</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a th:href="@{/products}" class="navbar-item">Manga</a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search manga...">
+                <button>
+                    <i class="fas fa-search"></i>
+                    <span class="visually-hidden">Search</span>
+                </button>
+            </div>
+
+            <div class="navbar-icons">
+                <div th:if="${session.customer == null}">
+                    <a th:href="@{/login}" class="navbar-item"><i class="fas fa-user"></i> Log In</a>
+                    <a th:href="@{/signup}" class="navbar-item"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </div>
+                <div th:if="${session.customer != null}">
+                    <a th:href="@{/account}" class="navbar-item"><i class="fas fa-user"></i> Account</a>
+                    <a th:href="@{/logout}" class="navbar-item"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+                <a th:href="@{/cart}" class="navbar-item" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" th:text="${cart?.products?.size()} ?: 0"></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <h2>Sign Up</h2>
+    <form th:action="@{/signup}" method="post">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a th:href="@{/login}">Log In</a></p>
+
+
+    <script th:src="@{/js/cart.js}"></script>
+</body>
+</html>

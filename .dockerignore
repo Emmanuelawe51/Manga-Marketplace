@@ -1,0 +1,14 @@
+.DS_Store
+__MACOSX
+.git
+.gitignore
+.idea
+.vscode
+*.iml
+
+target
+data
+tmp
+
+*.mv.db
+*.trace.db

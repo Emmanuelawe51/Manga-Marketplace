@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manga Details</title>
+    <link rel="stylesheet" th:href="@{/css/details.css}">
+    <link rel="stylesheet" th:href="@{/css/nav.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <span class="favourites-label">Manga Favourites</span>
+            <div class="manga-links">
+                <a th:href="@{/products/One Piece}">One Piece</a>
+                <a th:href="@{/products/Naruto}">Naruto</a>
+                <a th:href="@{/products/Bleach}">Bleach</a>
+                <a th:href="@{/products/Dragon Ball Z}">Dragon Ball Z</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a th:href="@{/products}" class="navbar-item">Manga</a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search manga...">
+                <button>
+                    <i class="fas fa-search"></i>
+                    <span class="visually-hidden">Search</span>
+                </button>
+            </div>
+
+            <div class="navbar-icons">
+                <div th:if="${session.customer == null}">
+                    <a th:href="@{/login}" class="navbar-item"><i class="fas fa-user"></i> Log In</a>
+                    <a th:href="@{/signup}" class="navbar-item"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </div>
+                <div th:if="${session.customer != null}">
+                    <a th:href="@{/account}" class="navbar-item"><i class="fas fa-user"></i> Account</a>
+                    <a th:href="@{/logout}" class="navbar-item"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+                <a th:href="@{/cart}" class="navbar-item" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" th:text="${cart?.products?.size()} ?: 0"></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="manga-details">
+        <img th:src="@{/images/{image}(image=${product.image})}" alt="Manga Cover" class="manga-details-cover">
+        <div class="manga-info">
+            <h1 th:text="${product.name} + ' Vol. ' + ${product.volumeNumber}"></h1>
+            <p class="price">Price: $<span th:text="${product.price}"></span></p>
+            <p class="description" th:text="${product.description}"></p>
+            <p><strong>Author:</strong> <span th:text="${product.author}"></span></p>
+            <p><strong>Publisher:</strong> <span th:text="${product.publisher}"></span></p>
+            <p><strong>Genre:</strong> <span th:text="${product.genre}"></span></p>
+            <button id="purchaseButton" th:attr="data-product-name=${product.name}">Purchase</button>
+            
+        </div>
+    </div>
+    <br><br>
+    <a href="/products">Back to Manga List</a>
+    
+    <script th:src="@{/js/cart.js}"></script>
+</body>
+</html>

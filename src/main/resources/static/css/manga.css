@@ -1,0 +1,67 @@
+/* Manga Rpoduct page */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #ededed;
+}
+
+h1 {
+    color: #333;
+}
+
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.manga-item {
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s ease-in-out; 
+    overflow: hidden;
+    background-color: #fff; 
+    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.1); 
+    margin: 20px auto; 
+    width: 200px
+}
+
+.manga-item:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.manga-cover {
+    width: 120px;
+    height: auto;
+    border-radius: 5px;
+    transition: transform 0.2s ease-in-out;  
+}
+
+.manga-cover:hover {
+    transform: scale(1.1); 
+}
+
+.manga-title {
+    margin: 10px 0;
+    font-size: 1.2em;
+    color: #333;
+    transition: color 0.2s ease-in-out; 
+    transition: color 0.2s ease-in-out 0.1s; 
+}
+
+.manga-item a {
+    text-decoration: none;
+}
+.manga-title:hover {
+    color: red; 
+}
+
+.manga-item p {
+    margin: 5px 0;
+    color: #333;
+}
+
